@@ -36,7 +36,6 @@ class FooldalTests {
         assertEquals(12, klubok.size());
         assertEquals(labdarugok.size(), klubok.stream().mapToLong(KlubOsszesites::jatekosokSzama).sum());
         assertEquals(fooldalService.osszertek(labdarugok), klubok.stream().mapToLong(KlubOsszesites::osszertek).sum());
-        // Keretérték szerint csökkenő sorrend
         assertTrue(klubok.get(0).osszertek() >= klubok.get(11).osszertek());
     }
 

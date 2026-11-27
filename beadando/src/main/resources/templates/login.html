@@ -14,9 +14,7 @@
                     <h1>Bejelentkezés</h1>
                 </header>
 
-                <!-- AuthController: redirect:/login?registered -->
                 <p th:if="${param.registered}" class="alert-success">Sikeres regisztráció! Most már bejelentkezhet.</p>
-                <!-- Hibás bejelentkezés esetén: /login?error -->
                 <p th:if="${param.error}" class="alert-error">Hibás felhasználónév vagy jelszó!</p>
 
                 <form th:action="@{/login}" method="post">

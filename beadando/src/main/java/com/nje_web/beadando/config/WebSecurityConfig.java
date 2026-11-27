@@ -17,7 +17,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import static org.springframework.security.config.Customizer.withDefaults;
 
 // A gyakorlati jegyzet "Autentikáció - Spring-Boot Security" fejezete alapján.
-// Eltérés a jegyzethez képest: a szerveren az alkalmazás a /neptunkod/ context path alatt fut,
+// Eltérés a jegyzethez képest: a szerveren az alkalmazás a /fe6qz4/ context path alatt fut,
 // ezért a kézi átirányításoknál a request.getContextPath()-t is hozzá kell fűzni az útvonalhoz.
 @Configuration
 public class WebSecurityConfig {
@@ -28,13 +28,11 @@ public class WebSecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
-    // Jelszavak titkosítása BCrypt algoritmussal
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // A Spring Security a CustomUserDetailsService-en keresztül tölti be a felhasználókat
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
@@ -58,7 +56,7 @@ public class WebSecurityConfig {
         };
     }
 
-    // Az útvonal a context path nélkül (a szerveren /neptunkod/api/... -> /api/...)
+    // Az útvonal a context path nélkül (a szerveren /fe6qz4/api/... -> /api/...)
     private static String utvonal(HttpServletRequest request) {
         return request.getRequestURI().substring(request.getContextPath().length());
     }
@@ -92,13 +90,10 @@ public class WebSecurityConfig {
                         // Látogató (nem bejelentkezett) menüpontjai
                         .requestMatchers("/", "/adatbazis/**", "/kapcsolat/**", "/diagram/**",
                                 "/rest/**", "/login", "/register").permitAll()
-                        // Regisztrált látogató: Üzenetek menü
                         .requestMatchers("/uzenetek/**").hasAnyRole("USER", "ADMIN")
-                        // Admin: CRUD menü
                         .requestMatchers("/crud/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
-                // Saját bejelentkezési oldal (/login), szerep szerinti átirányítással
                 .formLogin(form -> form
                         .loginPage("/login")
                         .successHandler(authenticationSuccessHandler())
@@ -106,7 +101,6 @@ public class WebSecurityConfig {
                 )
                 // A REST API HTTP Basic azonosítással hívható (curl -u admin:jelszo ...)
                 .httpBasic(withDefaults())
-                // Kijelentkezés után a főoldalra kerül
                 .logout(logout -> logout
                         .logoutSuccessUrl("/?logout")
                         .permitAll()

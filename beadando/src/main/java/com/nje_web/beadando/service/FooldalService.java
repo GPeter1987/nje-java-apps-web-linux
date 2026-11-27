@@ -41,7 +41,6 @@ public class FooldalService {
                 .toList();
     }
 
-    // A legértékesebb játékosok
     public List<Labdarugo> legertekesebbek(List<Labdarugo> labdarugok, int darab) {
         return labdarugok.stream()
                 .sorted(Comparator.comparing(Labdarugo::getErtek).reversed()

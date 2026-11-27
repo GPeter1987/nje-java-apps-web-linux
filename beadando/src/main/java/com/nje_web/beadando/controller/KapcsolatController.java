@@ -47,7 +47,6 @@ public class KapcsolatController {
             return "kapcsolat";
         }
 
-        // Bejelentkezett felhasználónál a felhasználónevet is eltároljuk
         String felhasznalo = principal != null ? principal.getName() : null;
         Uzenet uzenet = new Uzenet(form.getNev(), form.getEmail(), form.getTargy(), form.getSzoveg(), felhasznalo);
         uzenetRepository.save(uzenet);

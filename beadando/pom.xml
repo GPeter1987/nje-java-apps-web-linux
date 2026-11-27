@@ -30,7 +30,7 @@
 	<properties>
 		<java.version>25</java.version>
 		<!-- A WAR neve = Neptun-kód (a feltöltő fiókja), pl. abc123.war -> http://rivendell.nje.hu:9443/abc123/ -->
-		<war.name>neptunkod</war.name>
+		<war.name>fe6qz4</war.name>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -58,10 +58,11 @@
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
 
-		<!-- Szerveren (rivendell) MySQL -->
+		<!-- Szerveren (rivendell) MariaDB 11 fut: a MySQL Connector/J 9 metaadat-lekérdezése
+		     ("Unknown column 'RESERVED'") ott hibára fut, ezért a MariaDB saját meghajtóját használjuk -->
 		<dependency>
-			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 		<!-- Helyi fejlesztéshez H2 (local profil) -->

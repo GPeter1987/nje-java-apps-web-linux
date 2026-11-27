@@ -54,7 +54,6 @@ class UzenetekTests {
                 .andExpect(model().attribute("uzenetek", contains(
                         hasProperty("targy", is("Új tárgy")),
                         hasProperty("targy", is("Régi tárgy")))))
-                // A küldés ideje is megjelenik
                 .andExpect(content().string(containsString("2026.10.20. 18:30")))
                 .andExpect(content().string(containsString("2026.10.01. 09:05")));
     }

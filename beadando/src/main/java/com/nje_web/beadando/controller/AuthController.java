@@ -49,7 +49,6 @@ public class AuthController {
         User user = new User(form.getUsername(), passwordEncoder.encode(form.getPassword()), "USER");
         userRepository.save(user);
 
-        // Sikeres regisztráció után a login oldalra irányítjuk
         return "redirect:/login?registered";
     }
 }
